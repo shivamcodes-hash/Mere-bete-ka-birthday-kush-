@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mere Bete Ka Birthday 👑</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#08080d;
+ color:white;
+ font-family:Georgia,serif;
+}
+
+.page{
+ display:none;
+ min-height:100vh;
+ padding:25px 15px;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ background:radial-gradient(ellipse at top,#38270d,#111018 55%,#050509);
+}
+
+.page.active{display:flex}
+
+.card{
+ width:min(750px,100%);
+ padding:35px 20px;
+ border:1px solid #d6ad59;
+ border-radius:25px;
+ background:#15141cee;
+ box-shadow:0 0 45px #c7963540;
+}
+
+.crown{font-size:65px}
+
+h1{
+ font-size:clamp(35px,8vw,65px);
+ color:#f7d47e;
+ text-shadow:0 0 22px #b57d2c;
+}
+
+h2{color:#f7d47e}
+
+p{
+ font:16px/1.8 Arial,sans-serif;
+ color:#e5dfd2;
+}
+
+.btn{
+ border:0;
+ border-radius:28px;
+ padding:14px 23px;
+ margin:9px;
+ background:linear-gradient(130deg,#ffe7a0,#bd8529);
+ color:#171006;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
+}
+
+.eyebrow{
+ color:#dcb45d;
+ letter-spacing:4px;
+ font:12px Arial,sans-serif;
+}
+
+.gifts{
+ display:flex;
+ justify-content:center;
+ gap:13px;
+ flex-wrap:wrap;
+ margin:25px 0;
+}
+
+.gift{
+ width:125px;
+ height:125px;
+ border-radius:20px;
+ border:1px solid #d6ad59;
+ background:#392811;
+ font-size:55px;
+ cursor:pointer;
+ transition:0.3s;
+}
+
+.gift:hover{
+ transform:translateY(-7px) scale(1.05);
+ box-shadow:0 0 20px #d6ad59;
+}
+
+.videoBox{
+ margin:20px auto;
+ padding:15px;
+ border:1px dashed #c9a14d;
+ border-radius:14px;
+ max-width:500px;
+}
+
+.photo{
+ width:min(260px,80%);
+ height:260px;
+ object-fit:cover;
+ border-radius:20px;
+ border:2px solid #d6ad59;
+}
+
+input{
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #d6ad59;
+ background:#09090d;
+ color:white;
+ width:80%;
+ max-width:300px;
+ font-size:16px;
+ text-align:center;
+}
+
+#msg,#surprise{color:#f7d47e}
+
+.shayari{
+ border:1px solid #b88d3d;
+ border-radius:15px;
+ padding:20px;
+ margin:16px 0;
+ background:#ffffff08;
+}
+
+footer{
+ color:#a99773;
+ font:11px Arial;
+ letter-spacing:2px;
+ margin-top:25px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: ROYAL BIRTHDAY -->
+
+<section class="page active" id="p1">
+<div class="card">
+
+<div class="crown">👑</div>
+
+<div class="eyebrow">ROYAL BIRTHDAY CELEBRATION</div>
+
+<h1>MERE BETE KA<br>BIRTHDAY H AJJ!</h1>
+
+<h2>Toh mera beta kaisa hai? 😂❤️</h2>
+
+<p>
+Aaj ka din bahut khaas hai,
+kyunki aaj hamare laadle Kush ka birthday hai! 🥳
+</p>
+
+<p>
+Beta, hamesha khush reh, life mein aage badh
+aur apne papa ka naam roshan kar.
+Aur haan, zyada udna mat! 😎
+</p>
+
+<p>Janamdin ki dher saari badhaiyaan mere bete! 🎂</p>
+
+<button class="btn" onclick="go(2)">
+AAGE BADH BETE ➜
+</button>
+
+<footer>MADE WITH ROYAL LOVE • SHIVAM</footer>
+
+</div>
+</section>
+
+
+<!-- PAGE 2: THREE CLOSED GIFTS -->
+
+<section class="page" id="p2">
+<div class="card">
+
+<div class="eyebrow">SPECIAL GIFTS FOR YOU</div>
+
+<h2>Teen gifts tere liye 🎁</h2>
+
+<p>Ek-ek karke teeno gifts khol!</p>
+
+<div class="gifts">
+
+<button class="gift" onclick="openGift(1)">🎁</button>
+
+<button class="gift" onclick="openGift(2)">🎁</button>
+
+<button class="gift" onclick="openGift(3)">🎁</button>
+
+</div>
+
+<div id="videoArea" class="videoBox" hidden>
+
+<h2 id="videoTitle"></h2>
+
+<img
+ id="giftPhoto"
+ class="photo"
+ src=""
+ alt="Surprise Photo"
+>
+
+<p id="giftMessage"></p>
+
+</div>
+
+<p>Chal tere liye ye 3 ladkiyan meri taraf se 😂❤️</p>
+
+<h2>Baki ye bata, tera papa kon hai?</h2>
+
+<button class="btn" onclick="dad()">SHIVAM</button>
+<button class="btn" onclick="dad()">SHIVAM</button>
+<button class="btn" onclick="dad()">SHIVAM</button>
+
+<p id="dadMsg"></p>
+
+<p style="color:#f7d47e">
+Agar click nahi kiya toh dekh lena aage! 😈
+</p>
+
+<button class="btn" onclick="go(3)">
+AAGE CHAL ➜
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 3: PASSWORD -->
+
+<section class="page" id="p3">
+<div class="card">
+
+<div class="crown">🔐</div>
+
+<h2>Ruko bete! Password batao</h2>
+
+<p>Hamara code kya hai?</p>
+
+<p>Hint: Jaa Shivam bhai se puch ke aa 😂</p>
+
+<input
+ id="pass"
+ type="password"
+ placeholder="Password likho"
+>
+
+<br>
+
+<button class="btn" onclick="checkPass()">
+UNLOCK 🔓
+</button>
+
+<p id="msg"></p>
+
+</div>
+</section>
+
+
+<!-- PAGE 4: KUSH PHOTO AND WISHES -->
+
+<section class="page" id="p4">
+<div class="card">
+
+<div class="eyebrow">OUR BIRTHDAY STAR</div>
+
+<h1>HAPPY BIRTHDAY KUSH ❤️</h1>
+
+<img
+ class="photo"
+ src="kush.jpg"
+ alt="Kush ki photo"
+>
+
+<h2>Mere pyaare bete! 👑</h2>
+
+<p>
+Tu hamesha haste reh, apne sapne poore kar
+aur life mein khoob tarakki kar.
+</p>
+
+<p>
+Har mushkil ka saamna himmat se karna.
+Tere liye dher saari khushiyan, success
+aur achhe din ki dua hai.
+</p>
+
+<p>
+Tu apna hai, isliye roast bhi karenge
+aur support bhi! 😂❤️
+</p>
+
+<h2>LOTS OF LOVE KUSH! 🎂</h2>
+
+<button class="btn" onclick="go(5)">
+AB PARTY KI BAAT 🍕
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 5: PARTY -->
+
+<section class="page" id="p5">
+<div class="card">
+
+<div class="crown">🍕</div>
+
+<h1>TOH BETE...</h1>
+
+<h2>Party milegi ya nahi? 😂</h2>
+
+<p>
+Soch samajh kar jawab dena.
+Papa sab dekh rahe hain! 😈
+</p>
+
+<button class="btn" onclick="partyYes()">
+YES ❤️
+</button>
+
+<button class="btn" onclick="partyYes()">
+YES 😂
+</button>
+
+<p id="partyMsg"></p>
+
+<button
+ class="btn"
+ id="newYearBtn"
+ hidden
+ onclick="go(6)"
+>
+NEW YEAR SPECIAL ➜
+</button>
+
+</div>
+</section>
+
+
+<!-- PAGE 6: NEW YEAR -->
+
+<section class="page" id="p6">
+<div class="card">
+
+<div class="crown">🎆</div>
+
+<div class="eyebrow">A NEW YEAR, NEW MEMORIES</div>
+
+<h1>HAPPY NEW YEAR!</h1>
+
+<h2>Kush ke naam ❤️</h2>
+
+<p>
+Naya saal tere liye dher saari khushiyan,
+naye mauke aur yaadgaar pal lekar aaye.
+</p>
+
+<div class="shayari">
+
+<h2>Shayari 1 ✍️</h2>
+
+<p>
+[Yahan apni pehli shayari likhna]
+</p>
+
+</div>
+
+<div class="shayari">
+
+<h2>Shayari 2 ✍️</h2>
+
+<p>
+[Yahan apni doosri shayari likhna]
+</p>
+
+</div>
+
+<p>
+Ek baar phir, happy birthday aur
+happy new year mere bete! 👑
+</p>
+
+<button class="btn" onclick="go(1)">
+DOBARA DEKH 😂
+</button>
+
+</div>
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function go(n){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.getElementById('p'+n).classList.add('active');
+
+ window.scrollTo(0,0);
+
+}
+
+
+// GIFT PHOTO SURPRISE
+
+function openGift(n){
+
+ const area=document.getElementById('videoArea');
+
+ const photo=document.getElementById('giftPhoto');
+
+ area.hidden=false;
+
+ document.getElementById('videoTitle').textContent=
+ 'SURPRISE GIFT '+n+' 😂❤️';
+
+ photo.src='girl'+n+'.jpg';
+
+ document.getElementById('giftMessage').textContent=
+ 'Kaisa laga beta tera gift? 😂👑';
+
+}
+
+
+// PAPA QUESTION
+
+function dad(){
+
+ document.getElementById('dadMsg').textContent=
+ 'Sahi jawab! Tera papa SHIVAM hi hai 😂👑';
+
+}
+
+
+// PASSWORD CHECK
+
+function checkPass(){
+
+ const value=document
+ .getElementById('pass')
+ .value.trim().toLowerCase();
+
+ if(value==='shivam papa'){
+
+  go(4);
+
+ }else{
+
+  document.getElementById('msg').textContent=
+  'Galat password bete! Shivam bhai se puch ke aa 😂';
+
+ }
+
+}
+
+
+// PARTY
+
+function partyYes(){
+
+ document.getElementById('partyMsg').textContent=
+ 'Bas phir pakka! Party pending hai bete 😂❤️';
+
+ document.getElementById('newYearBtn').hidden=false;
+
+}
+
+</script>
+
+</body>
+</html>
